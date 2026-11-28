@@ -117,15 +117,24 @@ I did not rewrite anything or offer replacement wording. The most important find
 
 1. Assumptions you left implicit
 What "profitable" means. The brief never says what is subtracted from revenue. It could be fertilizer, the $20,000 fixed cost, and hired labor. It could also include a cost for your own 720 hours, which the case implies at $34.72/hr. The answer changes depending on whether those hours are free.
+_KAZ: added Nov 27_
 Prices don't move. The brief treats revenue per bed as constant however many beds you plant. That is the price-taker assumption behind P = MC, and the brief never states it. It also means diminishing returns act only through labor hours, not revenue.
+_KAZ: added Nov 27_
 Which limit binds. The mix assumes the 64-bed limit is what stops you. The brief never considers that labor or money could stop you first.
+_KAZ: added_
 Whole beds. The brief assumes integer beds, while Solver's GRG method will return fractions.
+_KAZ: did not add_
 Labor is interchangeable. The brief assumes hours can be moved freely across crops and between your labor and hired labor, and never says how hiring works (whole workers or any number of hours).
+_KAZ: did not add - assumed by brief_
 Idle beds. The brief doesn't say whether leaving a bed empty is allowed.
+_KAZ: did not add - discussed in class_
 Certainty. It assumes no yield or price risk, no crop timing, and no rotation.
+_KAZ: did not add_
 Where "1,440 hours" comes from. Your brief says up to 1,440 hours of paid labor. The case page says up to 4 workers at 1,440 hours each.
+_KAZ: updated_
 Where "planting price" and "limited funds" come from. Neither appears on the case page. If they come from your instructor's handout, fine. If not, you're importing constraints the case doesn't have.
-2. Claims you haven't supported
+KAZ: updated_
+3. Claims you haven't supported
 The 14 / 20 / 30 mix is feasible. I ran the case's labor formula on it. Please verify these in your own spreadsheet, since they're drafts until you do. Roughly:
 Tomatoes: about 4,785 hours
 Carrots: about 983 hours
@@ -133,14 +142,22 @@ Mesclun: about 1,960 hours
 Total: about 7,727 hours, against 6,480 available with 4 workers (720 + 4 × 1,440)
 Under your own reading of 1,440 total paid hours, the capacity is only 2,160
 On the case page's numbers, that mix can't be the most profitable one, because it can't be planted at all.
+_KAZ: will verify with model - the brief is jusst a hypothesis_
 Ranking crops by diminishing-returns rate decides the mix. You order the crops by rate alone. Nothing in the brief compares what the last bed of each crop earns net of fertilizer and labor. A low rate doesn't help if the crop earns little per hour.
+_KAZ: will verify with model - the brief is jusst a hypothesis_
 Tomatoes lose to the other two at scale. The brief says a large number of tomato beds becomes less profitable than carrots or mesclun. It never says at what number, or what the comparison is.
+_KAZ: will verify with model - the brief is jusst a hypothesis_
 The 64-bed limit is the binding constraint. This is asserted, not shown.
+_KAZ - not updated_
 Your two seasonal assumptions. You say you'd verify them, but not against what, or how the hypothesis changes if you're wrong.
-3. Three questions a client would ask
+_KAZ: updated_
+5. Three questions a client would ask
 What does "profitable" include, and how many dollars of profit do you expect from your mix?
+_KAZ: updated Nov 27_
 Which of my limits is actually stopping me, and what would it be worth to loosen it?
+_KAZ: will verify with model - the brief is jusst a hypothesis_
 If one of your assumptions is wrong, how much money is at stake, and how would I find out before I plant?
+_KAZ: will verify with model - the brief is jusst a hypothesis__
 Is the hypothesis falsifiable?
 
 In principle, yes. It names a specific mix, and a model could show it wrong, which is more than the case's bad example ("a balanced mix") can claim. It has three weaknesses.
