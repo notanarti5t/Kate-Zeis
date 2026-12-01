@@ -1,6 +1,6 @@
 Links:\
-Resume (resume.md)\
-Brief (docs/briefs/perfect-competition-brief.md)\
+[Resume] (resume.md)\
+[Brief] (docs/briefs/perfect-competition-brief.md)\
 
 Bio:\
 Kate Zeis is a learning professional with over ten years of experience in learning design, program implementation, systems training, and training strategy development. She has worked in the retail, manufacturing, and construction industries, and has experience in higher and public education. She is currently the Learning & Development Lead for an ERP implementation and product release at an 1,800-employee homebuilder.\
