@@ -294,7 +294,9 @@ the definition of marginal cost, including which labor rate it uses
 _KAZ: updated_
 what price is compared against in P = MC
 Conventions: you have costing order and, loosely, allocation basis. You have nothing yet on rounding or on boundaries (zero beds, a crop at its cap, hours beyond what you and the workers can supply, whether all 64 beds must be planted).
+_KAZ: updated_
 Solver: the method, the objective, the changing cells, the constraints and the two starting points are all missing.
+_KAZ: updated_
 Validation rules: this section is empty. The page wants the published check figures with a tolerance for each, the one-bed hand calculation, no error cells, every calculated cell a formula, the constraint checks, and the Farm Profit Lab cross-check.
 Outputs: no results are named yet.
 Audit findings: correctly empty until after the build.
