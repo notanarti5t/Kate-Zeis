@@ -52,30 +52,42 @@ Sheet: inputs - lists the inputs above
 Sheet: cost structure - describes the cost and potential revenue for each crop at different amounts
 Sheet: marginal-cost schedules - describes how profit rises or falls as the number of beds of each crop rises
 Sheet: optimization - where Solver sits, and where the model finds its solution
-Sheet: checks - checks the solution. Does it make sense? Does it fit within bed and labor constraints?
+  Objective. Maximize SEASON_REVENUE
+  Changing cells. Adjust t, c, and m
+  Constraints.
+    Beds and workers are whole numbers
+    WORKER_MAX <= 4
+    t <= 20
+    c <= 20
+    m <= 30
+  Method. The page says to use GRG Nonlinear
+  Starting points (t = 0, c = 0, m = 0 and t = 20, c = 0, m = 0)
+  Sheet: checks - checks the solution. Does it make sense? Does it fit within bed and labor constraints?
 
 ## Calculation logic
 In named-range notation, never cell addresses:
 
-  q = number of beds of one crop. q >= 0, whole numbers only
-  TOM_LABOR_HRS(q) = q x TOM_HRS x SEASONS x (1 + TOM_DIMRETURNS)^q
-  CAR_LABOR_HRS(q) = q x CAR_HRS x SEASONS x (1 + CAR_DIMRETURNS)^q
-  MES_LABOR_HRS(q) = q x MES_HRS x SEASONS x (1 + MES_DIMRETURNS)^q
-  TOTAL_LABOR_HRS = TOM_LABOR_HRS(q) + CAR_LABOR_HRS(q) + MES_LABOR_HRS(q)
+  t = number of beds of tomatoes. t >= 0, whole numbers only
+  c = number of beds of carrots. c >= 0, whole numbers only
+  m = number of beds of mesclun. m>= 0, whole numbers only
+  TOM_LABOR_HRS(t) = t x TOM_HRS x SEASONS x (1 + TOM_DIMRETURNS)^t
+  CAR_LABOR_HRS(c) = c x CAR_HRS x SEASONS x (1 + CAR_DIMRETURNS)^c
+  MES_LABOR_HRS(m) = m x MES_HRS x SEASONS x (1 + MES_DIMRETURNS)^m
+  TOTAL_LABOR_HRS = TOM_LABOR_HRS(t) + CAR_LABOR_HRS(c) + MES_LABOR_HRS(m)
   If TOTAL_LABOR_HRS <= 720, then TOTAL_LABOR_COST = TOTAL_LABOR_HRS * MY_RATE
   If TOTAL_LABOR_HRS > 720, then
     WORKER_HRS = TOTAL_LABOR_HRS - 720
     TOTAL_LABOR_COST = 720 * MY_RATE + WORKER_HRS * WORKER_RATE
 
-  TOM_FERT_TOTAL(q) = q x TOM_FERTILIZER x (1 + TOM_DIMRETURNS)^q
-  CAR_FERT_TOTAL(q) = q x CAR_FERTILIZER x (1 + CAR_DIMRETURNS)^q
-  MES_FERT_TOTALS(q) = q x MES_FERTILIZER x (1 + MES_DIMRETURNS)^q 
+  TOM_FERT_TOTAL(t) = t x TOM_FERTILIZER x (1 + TOM_DIMRETURNS)^t
+  CAR_FERT_TOTAL(c) = c x CAR_FERTILIZER x (1 + CAR_DIMRETURNS)^c
+  MES_FERT_TOTALS(m) = m x MES_FERTILIZER x (1 + MES_DIMRETURNS)^m 
   TOTAL_FERT = TOM_FERT_TOTAL(q) + CAR_FERT_TOTAL(q) + MES_FERT_TOTALS(q)
 
-  TOM_REVENUE_TOTAL(q) = q x TOM_REVENUE
-  CAR_REVENUE_TOTAL(q) = q x CAR_REVENUE
-  MES_REVENUE_TOTAL(q) = q x MES_REVENUE
-  SEASON_REVENUE = TOM_REVENUE_TOTAL(q) + CAR_REVENUE_TOTAL(q) + MES_REVENUE_TOTAL(q)
+  TOM_REVENUE_TOTAL(t) = t x TOM_REVENUE
+  CAR_REVENUE_TOTAL(c) = c x CAR_REVENUE
+  MES_REVENUE_TOTAL(m) = m x MES_REVENUE
+  SEASON_REVENUE = TOM_REVENUE_TOTAL(t) + CAR_REVENUE_TOTAL(c) + MES_REVENUE_TOTAL(m)
 
   PROFIT = SEASON_REVENUE - TOTAL_LABOR_COST - TOTAL_FERT - FIXED_COSTS
 
@@ -93,7 +105,16 @@ The P&L allocates labor at the blended rat: total labor hours divided by total h
 
 Marginal cost is not guaranteed to rise monotonically here.
 
+Do not round until outputs. At outputs, round money to 2 decimal places.
+ We must plant at least one bed, but do not need to plant each crop.
+ Crops are capped as in the inputs above
+ Work stops when worker hours and my hours reach their max.
+ Beds can be left empty.
+
 ## Validation rules
+Every calcualted cell contains a formula
+No error cells
+
 The conditions the finished artifact must satisfy — check figures as acceptance
 criteria, hand calculations, and structural rules ("every calculated cell
 contains a formula", "no error cells").
