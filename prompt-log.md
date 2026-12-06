@@ -169,3 +169,156 @@ It tests the numbers, not your reasoning. Your brief names a mechanism, tomato d
 A test is also only as clear as the model behind it. If your model includes a funds constraint or a different worker setup than you state, "more profitable" becomes ambiguous.
 
 Your case page and your AGENTS.md both say to log an AI critique session in prompt-log.md. When you do, note that the hours figures came from me, and how you checked them.
+
+
+## 2026-12-01 to 2026-12-07
+
+I need to write a spec so you can make a model to solve the problem above. The directions are here: https://adamwstauffer.github.io/ai-lms/case-perfect-competition-stage2.html
+
+My initial spec is below. I know I am missing a lot of information. Could you explain which pieces I am missing?
+
+---
+type: spec
+capability: marginal-analysis
+engagement: perfect-competition
+date: 2026-08-26
+status: built            # draft | built | audited
+built_with: "Claude Code, from this file"
+---
+
+# <Capability> — model specification
+
+## Purpose
+This model determines the most profitable mix of crops to plant. It must answer this question according to the restraints.
+
+## Inputs — the named contract
+| Name | Value | Unit | Source |
+|---|---|---|---|
+| TOM_PRICE | 8800 | USD per bed | Case scenario, crop table |
+| TOM_HRS   | 2.5  | hours per week per bed | Case scenario, crop table |
+| TOM_BEDCAP | 20 | beds | Case scenario, crop table |
+| TOM_FERTILIZER   | 880  | USD per bed | Case scenario, crop table |
+| TOM_DIMRETURNS | 0.1 | rate | Case scenario, crop table |
+
+| CAR_PRICE | 2094 | USD per bed | Case scenario, crop table |
+| CAR_HRS   | 0.833  | hours per week per bed | Case scenario, crop table |
+| CAR_BEDCAP | 20 | beds | Case scenario, crop table |
+| CAR_FERTILIZER   | 440  | USD per bed | Case scenario, crop table |
+| CAR_DIMRETURNS | 0.025 | rate | Case scenario, crop table |
+
+| MES_PRICE | 2700 | USD per bed | Case scenario, crop table |
+| MES_HRS   | 1.25  | hours per week per bed | Case scenario, crop table |
+| MES_BEDCAP | 30 | beds | Case scenario, crop table |
+| MES_FERTILIZER   | 880  | USD per bed | Case scenario, crop table |
+| MES_DIMRETURNS | 0.0125| rate | Case scenario, crop table |
+
+| BEDCAP | 64 | beds | Case scenario, farm table |
+| SEASON   | 36  | weeks | Case scenario, farm table |
+| FIXED_COSTS | 20000 | USD | Case scenario, farm table |
+| MY_FIELD_HRS   | 720 | hours | Case scenario, farm table |
+| MY_NONFIELD_HRS   | 720 | hours | Case scenario, farm table |
+| MY_RATE | 34.72| USD per hour | Case scenario, farm table |
+| WORKER_FIELD_HRS   | 1440 | hours | Case scenario, farm table |
+| WORKER_RATE | 17.36 | USD per hour | Case scenario, farm table |
+| WORKER_MAX | 4 | FTE | Case scenario, farm table |
+
+Every input gets a name, a value, a unit, and a source. You choose the names.
+The requirement is that they exist and are used consistently below.
+
+## Structure
+Sheet: inputs
+Sheet: cost structure
+Sheet: marginal-cost schedules
+Sheet: optimization
+Sheet: checks
+
+## Calculation logic
+In named-range notation, never cell addresses:
+
+  LABOR_HRS(q) = q x HRS_PER_BED x WEEKS x (1 + DIM_PCT)^q
+
+"Column D times column E" is not a specification — it describes a spreadsheet
+that does not exist yet.
+
+## Conventions
+The rules that are not visible in the formulas: costing order, allocation basis,
+rounding, what happens at the boundaries. State all of them. A convention you
+leave out is a convention the builder invents.
+
+Use MY_FIELD_HOURS before WORKER_FIELD_HRS
+
+The P&L allocates labor at the blended rat: total labor hours divided by total hours
+
+Marginal cost is not guaranteed to rise monotonically here.
+
+## Validation rules
+The conditions the finished artifact must satisfy — check figures as acceptance
+criteria, hand calculations, and structural rules ("every calculated cell
+contains a formula", "no error cells").
+
+## Outputs
+Each result the model reports, by name.
+
+## Audit findings
+Added AFTER the build. For each check: what you checked, what you found, what
+you did about it.
+
+Your spec has the inputs and one formula. The other sections are mostly empty, and a few things in the filled-in parts are wrong. I'm only naming gaps, not filling them. You write the answers, and the Stage 2 page grades that judgment.
+
+Things that would make a builder build the wrong model
+Names don't match. The inputs are TOM_HRS, TOM_DIMRETURNS and SEASON, but the formula uses HRS_PER_BED, WEEKS and DIM_PCT. Your conventions use MY_FIELD_HOURS, while your input is MY_FIELD_HRS. A builder has to guess whether these are the same thing.
+_KAZ: corrected_
+The blended-rate sentence is garbled. "Total labor hours divided by total hours" is hours over hours, which is just 1, so it isn't a rate. It also has a typo ("rat"). Rework it so it actually defines a dollar-per-hour rate.
+_KAZ: attempted to correct_
+MY_NONFIELD_HRS = 720 has no source. The farm table lists 720 field hours and nothing else for your own time. If it comes from your instructor's handout, cite that. If not, remove it. The case lists no non-field hours, and nothing in your spec uses them.
+_KAZ: updated___
+"Price" is really revenue per bed. The case calls that column revenue per bed, and price is the market's flat line. The name says one thing and the unit says another.
+_KAZ: updated___
+Some inputs are rounded display values. The page says to enter derived figures as derivations and write the derivation into the spec. CAR_HRS = 0.833 looks like a rounded repeating decimal, so work out what it comes from. Check the two hourly rates the same way, since the page calls the farmer's $34.72 "implied."
+_KAZ: updated_
+WORKER_MAX and WORKER_FIELD_HRS are ambiguous. The case says up to 4 workers at 1,440 hours each. Your units say "FTE" and "hours," so it isn't clear the hours are per worker. Your spec also never defines how many workers a plan needs, or whether that number can be a fraction.
+_KAZ: updated___
+Dim-returns "rate" needs a unit. Is 0.1 a fraction applied per extra bed, or something else?
+_KAZ: updated_
+Sections that are empty or missing
+Purpose: "the restraints" is undefined, and the objective isn't stated. It needs a profit definition (what's subtracted from revenue, whether your own hours are costed at MY_RATE), the decision variables, and whether beds must be whole numbers.
+_KAZ: updated___
+Structure: you list the sheets but not what each is for, where the decision cells live, or where the Solver setup lives.
+_KAZ: updated___
+Calculation logic: only labor hours per crop is there. It still lacks:
+revenue and fertilizer by crop
+total labor hours and how they split between your hours and hired hours
+labor cost, and how it is allocated by crop
+profit
+the definition of marginal cost, including which labor rate it uses
+_KAZ: updated_
+what price is compared against in P = MC
+Conventions: you have costing order and, loosely, allocation basis. You have nothing yet on rounding or on boundaries (zero beds, a crop at its cap, hours beyond what you and the workers can supply, whether all 64 beds must be planted).
+Solver: the method, the objective, the changing cells, the constraints and the two starting points are all missing.
+Validation rules: this section is empty. The page wants the published check figures with a tolerance for each, the one-bed hand calculation, no error cells, every calculated cell a formula, the constraint checks, and the Farm Profit Lab cross-check.
+Outputs: no results are named yet.
+Audit findings: correctly empty until after the build.
+Housekeeping
+The front matter says status: built, built_with: "Claude Code" and a date of 2026-08-26, none of which is true yet. The page makes commit order part of the grade, so these should read as a draft.
+The title is still the template placeholder <Capability>.
+Template instruction text is still in the file. A builder will read it as part of your spec, so delete it as you fill in each section.
+The input tables break into three separate pieces. Whether that renders as one table matters less than keeping the names consistent.
+
+For a gap check, the page offers a ready prompt that asks me to list where a builder would guess and what they'd likely guess. Run it after you've fixed the above, so it finds what's left. Log this critique in prompt-log.md.
+
+Names don't match. The inputs are TOM_HRS, TOM_DIMRETURNS and SEASON, but the formula uses HRS_PER_BED, WEEKS and DIM_PCT.
+
+Do I need a formula for each bed?
+
+No. The formula takes the number of beds, q, as its input and returns the total hours for that many beds. So it covers every bed count already: plug in 1, 10 or 20 and you get the hours for that many beds. You never need one formula per bed.
+
+What you do need is one version of it per crop, because each crop has its own hours per bed and its own diminishing-returns rate. That's why the names matter. Your formula uses generic names (HRS_PER_BED, WEEKS, DIM_PCT), but your inputs are crop-specific (TOM_HRS, CAR_HRS, MES_HRS, and so on). A builder can't tell which input HRS_PER_BED points to.
+
+There are two ways to fix that, and you pick one:
+
+State the formula once, generically, and say how it maps to the inputs. For example, say that each crop uses its own prefix's inputs, and give the mapping explicitly. This is shorter, but the mapping must be unambiguous. Your SEASON input also needs to be the same name as the WEEKS in the formula.
+Write it out for each of the three crops using the real input names. This is longer, but a builder can't misread it.
+
+Either one is fine as long as every name in the formula exists in your inputs table, spelled identically.
+
+The per-bed numbers you'll need later, like the marginal-cost schedules, come from evaluating this same formula at each bed count (1, 2, 3, up to the crop's cap). That is why the structure section has a sheet for the schedules, and it still doesn't mean a formula per bed.
