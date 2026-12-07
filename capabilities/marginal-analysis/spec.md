@@ -2,12 +2,12 @@
 type: spec
 capability: marginal-analysis
 engagement: perfect-competition
-date: 2026-08-26
+date: 2026-12-06
 status: built            # draft | built | audited
-built_with: "Claude Code, from this file"
+built_with: "Claude Code, from this file, then updated manually"
 ---
 
-# <Capability> — model specification
+# <Farm Case Study> — model specification
 
 ## Purpose
 This model determines the most profitable mix of crops to plant. Its objective is to answer this question according to some restraints. Most profitable means having the highest profit after subtracting labor, fertlizer, and fixed costs from the revenue. Beds must be whole numbers.
@@ -42,11 +42,10 @@ This model determines the most profitable mix of crops to plant. Its objective i
 | WORKER_RATE | 25000/WORKER_FIELD_HRS | USD per hour | Case scenario, farm table |
 | WORKER_MAX | 4 | maximum number of workers | Case scenario, farm table |
 
-Every input gets a name, a value, a unit, and a source. You choose the names.
-The requirement is that they exist and are used consistently below.
+
 
 ## Structure
-Each sheet or region, and what it is for.
+
 
 Sheet: inputs - lists the inputs above
 Sheet: cost structure - describes the cost and potential revenue for each crop at different amounts
@@ -65,7 +64,7 @@ Sheet: optimization - where Solver sits, and where the model finds its solution
   Sheet: checks - checks the solution. Does it make sense? Does it fit within bed and labor constraints?
 
 ## Calculation logic
-In named-range notation, never cell addresses:
+
 
   t = number of beds of tomatoes. t >= 0, whole numbers only
   c = number of beds of carrots. c >= 0, whole numbers only
@@ -91,13 +90,10 @@ In named-range notation, never cell addresses:
 
   PROFIT = SEASON_REVENUE - TOTAL_LABOR_COST - TOTAL_FERT - FIXED_COSTS
 
-"Column D times column E" is not a specification — it describes a spreadsheet
-that does not exist yet.
+
 
 ## Conventions
-The rules that are not visible in the formulas: costing order, allocation basis,
-rounding, what happens at the boundaries. State all of them. A convention you
-leave out is a convention the builder invents.
+
 
 Use MY_FIELD_HOURS before WORKER_FIELD_HRS
 
@@ -115,14 +111,16 @@ Do not round until outputs. At outputs, round money to 2 decimal places.
 Every calcualted cell contains a formula
 No error cells
 
-The conditions the finished artifact must satisfy — check figures as acceptance
-criteria, hand calculations, and structural rules ("every calculated cell
-contains a formula", "no error cells").
+
 
 ## Outputs
-Each result the model reports, by name.
 
+SEASON_REVENUE
+t
+c
+m
+WORKER_HOURS
+MY_FIELD_HRS
 
 ## Audit findings
-Added AFTER the build. For each check: what you checked, what you found, what
-you did about it.
+
