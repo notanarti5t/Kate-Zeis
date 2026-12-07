@@ -593,3 +593,103 @@ What are the check figures, tolerances, hand calculation and Farm Profit Lab com
 Should the outputs include PROFIT, TOTAL_LABOR_COST and TOTAL_FERT? Is MY_FIELD_HRS an output, or should it be hours used?
 What does each check on the checks sheet test, and what shows pass or fail?
 What should happen if the two Solver starting points disagree?
+
+
+
+I haven't changed anything in the spec. Several things from last time are now fixed: the objective is PROFIT, the 64-bed total is a constraint, MY_RATE evaluates to $34.72, fertilizer is linear, SEASONS is SEASON, and the diminishing-returns unit is "rate." Your validation rules also have a start.
+
+1. Places a builder would have to guess
+Carrots are a in some lines and c in others.
+a: Changing cells, a <= 20, t + a + m <= 64, the definition a = number of beds of carrots, and the function arguments.
+c: the starting points, c >= 0, and the bodies of CAR_LABOR_HRS, CAR_FERT_TOTAL and CAR_REVENUE_TOTAL.
+c is also in Outputs.
+A builder would probably treat them as the same variable, but the spec doesn't say so.
+_KAZ: updated_
+The bed checks in Validation rules don't match the case. The mix checks are 10/10/10 with a tolerance of 2, and the page's published optimum is 10/20/30. The 10/10/6 figures on the page are the standalone P ≈ MC crossing points, which are different checks. A builder would code your checks as written, and the correct 10/20/30 optimum would fail them.
+_KAZ: updated_
+The 0/0/0 starting point breaks your own rules. TOTAL_BEDS > 0 rules out zero beds. Labor allocation divides by TOTAL_BEDS, so 0/0/0 gives #DIV/0!, against "No error cells." The marginal cost line at t = 1 evaluates total cost at t − 1 = 0, which hits the same division. A builder would probably patch it silently.
+_KAZ: updated_
+There is no labor limit.
+WORKER_CAPACITY is defined but nothing uses it.
+WORKER_MAX <= 4 constrains an input that never changes.
+_KAZ: updated_
+"Workers are whole numbers" has no worker count to apply to.
+A builder would probably let worker hours grow without limit.
+"Work stops when…" doesn't say whether exceeding the limit is infeasible or the hours get capped.
+Two allocation rules disagree.
+Conventions say labor is allocated at a blended rate, and the wording is still hours divided by hours.
+_KAZ: updated_
+The logic allocates by bed count, so a tomato bed carries the same labor cost as a mesclun bed.
+A builder would follow the logic lines and ignore the convention.
+Marginal cost depends on the other crops.
+Each crop's labor cost uses the farm-wide TOTAL_LABOR_COST / TOTAL_BEDS.
+A builder has to guess what the other two crops are set to when building each crop's schedule. Probably zero, but it isn't stated.
+The price in P = MC isn't named.
+A builder would probably use the revenue per bed.
+TOTAL_BEDS > 0.
+Solver has no strict inequality, so a builder would use >= 1.
+Worker hours.
+WORKER_HRS is only defined when total hours exceed 720. A builder would assume 0 otherwise.
+Outputs call it WORKER_HOURS.
+The literal 720 is still in the three condition and subtraction lines (79–81).
+The constraints use literal numbers (20, 20, 30, 64, 4) instead of the input names. A builder might hard-code them, so changing an input wouldn't change the constraint.
+Unexplained constants.
+The hours inputs (90, 30, 45) and the rate inputs (50000, 25000, the 2) are labeled "Case scenario" but aren't in the case.
+A builder would type them as given.
+Outputs.
+PROFIT is missing, though it is your main result and the subject of your check.
+_KAZ: updated_
+MY_FIELD_HRS is an input, not an output.
+There are no units.
+A builder would report exactly what is listed.
+Validation rules are incomplete.
+The hand check has no tolerance.
+There is no Farm Profit Lab comparison, no constraint-check rule, no rule for the two starting points, and no P ≈ MC figures.
+There's no "break it once on purpose."
+"Updated manually." The front matter doesn't say whether you changed the spec or the workbook by hand. The page warns that a workbook which no longer matches its spec can't be rebuilt.
+_KAZ: updated_
+Method. "The page says" points to a page a builder may not have, and the integer setting isn't stated.
+Formatting a builder could misread.
+The second through fourth input tables have no header row, so markdown may not render them as tables.
+The title still has angle brackets.
+The checks sheet is indented under optimization, so it may read as part of that sheet.
+3. Terms used without definition
+"restraints" and "this question" (Purpose)
+"marginal cost" and "price" in P = MC (the formula exists, but no definition in words)
+"blended rate," "P&L" and "allocation"
+WORKER_CAPACITY (the name says workers, but it includes your own hours)
+"worker" (a person or a block of hours)
+"work stops" and "empty" beds
+"cost structure," "potential revenue" and "at different amounts"
+"the page" and "GRG Nonlinear"
+"rate" (per what? per extra bed?)
+4. Questions whose answers are missing
+Is the carrot variable a or c, and what are the real range names for the three decision cells?
+What are the bed-count checks meant to be, and how do the standalone P ≈ MC points enter Validation?
+What should happen at zero beds: a different starting point, a guard on the division, or a different allocation?
+Is exceeding your own and your workers' hours infeasible or capped? How is the number of workers computed, and is it a whole number?
+Which allocation rule is correct, and where is the blended rate used?
+When building each crop's marginal-cost schedule, what are the other two crops set to?
+What is the price compared to marginal cost?
+Where do 90, 30, 45, 50000, 25000 and the 2 come from?
+Are the constraints tied to the named inputs?
+What are the units and full list of outputs, including PROFIT?
+What tolerance goes on the hand check, and how do the Farm Profit Lab cross-check, constraint checks and starting-point agreement appear in Validation?
+What did you change by hand, the spec or the workbook?
+What does the integer setting look like in Solver, and how is the result recorded if the two starting points disagree?
+Estimated grade
+
+I can't see your professor's rubric, so this is only a rough estimate. I scored the spec against the Stage 2 page's deliverable checklist, for the spec alone.
+
+I'd put it around a B, roughly 80–85%. Named inputs with units, named-range logic, derived inputs and a profit check are all substantially in place, and the spec has improved a lot. Points likely lost are:
+
+the wrong bed checks
+the a/c inconsistency
+the missing labor limit
+the contradictory allocation rule
+the unlisted validation items
+PROFIT missing from outputs
+
+Fixing the first three would move it toward the A range. The audit findings are still empty, and the page needs at least three checks recorded there. That, plus the workbook, the commit order and the README, will move the Stage 2 grade, and I can't see those.
+
+I still need your current prompt-log.md pasted in before I can update it.
