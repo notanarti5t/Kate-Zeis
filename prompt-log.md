@@ -298,17 +298,26 @@ _KAZ: updated_
 Solver: the method, the objective, the changing cells, the constraints and the two starting points are all missing.
 _KAZ: updated_
 Validation rules: this section is empty. The page wants the published check figures with a tolerance for each, the one-bed hand calculation, no error cells, every calculated cell a formula, the constraint checks, and the Farm Profit Lab cross-check.
+
 Outputs: no results are named yet.
+_KAZ: updated_
+
 Audit findings: correctly empty until after the build.
+
 Housekeeping
 The front matter says status: built, built_with: "Claude Code" and a date of 2026-08-26, none of which is true yet. The page makes commit order part of the grade, so these should read as a draft.
+_KAZ: updated_
 The title is still the template placeholder <Capability>.
+KAZ: updated
 Template instruction text is still in the file. A builder will read it as part of your spec, so delete it as you fill in each section.
+_KAZ: updated_
 The input tables break into three separate pieces. Whether that renders as one table matters less than keeping the names consistent.
+_KAZ: ignored_
 
 For a gap check, the page offers a ready prompt that asks me to list where a builder would guess and what they'd likely guess. Run it after you've fixed the above, so it finds what's left. Log this critique in prompt-log.md.
 
 Names don't match. The inputs are TOM_HRS, TOM_DIMRETURNS and SEASON, but the formula uses HRS_PER_BED, WEEKS and DIM_PCT.
+_KAZ: updated_
 
 Do I need a formula for each bed?
 
@@ -324,3 +333,5 @@ Write it out for each of the three crops using the real input names. This is lon
 Either one is fine as long as every name in the formula exists in your inputs table, spelled identically.
 
 The per-bed numbers you'll need later, like the marginal-cost schedules, come from evaluating this same formula at each bed count (1, 2, 3, up to the crop's cap). That is why the structure section has a sheet for the schedules, and it still doesn't mean a formula per bed.
+
+_KAZ: updated_
