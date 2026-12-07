@@ -332,6 +332,174 @@ Write it out for each of the three crops using the real input names. This is lon
 
 Either one is fine as long as every name in the formula exists in your inputs table, spelled identically.
 
+Names don't match. The inputs are TOM_HRS, TOM_DIMRETURNS and SEASON, but the formula uses HRS_PER_BED, WEEKS and DIM_PCT.
+
+Do I need a formula for each bed?
+
+No. The formula takes the number of beds, q, as its input and returns the total hours for that many beds. So it covers every bed count already: plug in 1, 10 or 20 and you get the hours for that many beds. You never need one formula per bed.
+
+What you do need is one version of it per crop, because each crop has its own hours per bed and its own diminishing-returns rate. That's why the names matter. Your formula uses generic names (HRS_PER_BED, WEEKS, DIM_PCT), but your inputs are crop-specific (TOM_HRS, CAR_HRS, MES_HRS, and so on). A builder can't tell which input HRS_PER_BED points to.
+
+There are two ways to fix that, and you pick one:
+
+State the formula once, generically, and say how it maps to the inputs. For example, say that each crop uses its own prefix's inputs, and give the mapping explicitly. This is shorter, but the mapping must be unambiguous. Your SEASON input also needs to be the same name as the WEEKS in the formula.
+Write it out for each of the three crops using the real input names. This is longer, but a builder can't misread it.
+
+Either one is fine as long as every name in the formula exists in your inputs table, spelled identically.
+
+The per-bed numbers you'll need later, like the marginal-cost schedules, come from evaluating this same formula at each bed count (1, 2, 3, up to the crop's cap). That is why the structure section has a sheet for the schedules, and it still doesn't mean a formula per bed.
+
+Some inputs are rounded display values. The page says to enter derived figures as derivations and write the derivation into the spec. CAR_HRS = 0.833 looks like a rounded repeating decimal, so work out what it comes from. Check the two hourly rates the same way, since the page calls the farmer's $34.72 "implied."
+
+What does this mean?
+
+It means some numbers in the case's tables are rounded versions of cleaner numbers underneath. The page wants you to find the underlying number and put that in your spec, instead of typing the rounded one.
+
+Why it matters
+
+A spec that says CAR_HRS = 0.833 tells the builder that 0.833 is the truth. It is really a rounded display of something else.
+The rounding error is small, but it carries into every later number, and your checks have tight tolerances (the page suggests things like "profit within $5"). A tiny error in an input can push you outside one.
+If an input is a derivation, the model can update when its source changes. A pasted rounded number can't.
+
+How to work out each one
+
+CAR_HRS (0.833): a repeating decimal like this usually comes from dividing a whole number by something. Multiply 0.833 by the season length (SEASON) and see what you get. Compare that to a round number of hours, and ask what carrots would need over a whole season.
+MY_RATE (34.72): the page calls it "implied," meaning it was worked out from something else rather than quoted. Multiply it by your own field hours (720) and see whether the result is a round dollar figure. If it is, that figure divided by the hours is the derivation.
+WORKER_RATE (17.36): compare it to MY_RATE. The two numbers have a simple relationship, and the derivation may reference the other rate.
+
+Once you've found each one, write it into the spec as the formula (underlying given divided by something, or similar) rather than the rounded value, and keep the unit next to it. Check that your derivation reproduces the rounded display value, so you know you found the right source.
+
+You do the arithmetic, since it's your spec. If something doesn't come out round, tell me what you tried and I'll help you check it.
+
+Calculation logic: only labor hours per crop is there. It still lacks: 
+
+revenue and fertilizer by crop
+total labor hours and how they split between your hours and hired hours
+labor cost, and how it is allocated by crop
+profit
+the definition of marginal cost, including which labor rate it uses
+what price is compared against in P = MC
+
+Does this all need to fit into one formula
+
+No. Each item on that list is its own named calculation, written as its own line. Your labor-hours formula is already the model for how each line should look: a named result on the left, built from named inputs on the right.
+
+How they fit together
+
+The lines form a chain, and later ones use earlier results. For example, labor cost needs total labor hours, and profit needs labor cost. Writing them in order, so every name a line uses has already been defined above it, lets a builder follow the chain with no guessing.
+Some lines are per crop (labor hours, revenue, fertilizer), so you either write one per crop or state a rule for how the crop prefixes map, as we discussed with the names.
+Some lines are farm-level and cover all three crops together (total hours, the own/hired split, blended rate, profit). Mark which are which, because the page says the own-versus-temporary split is a farm-level fact, not a per-crop one.
+
+Not everything is a formula
+
+The own-hours-first rule is a convention. It belongs in your conventions section as a sentence, and the calculation line that splits the hours should follow it.
+The definition of marginal cost is a definition plus a formula: say in words what it measures, then give the formula. Part of that definition is which labor rate it uses, and that choice is yours to make and state.
+"What price is compared against" is a statement of which input or output is the price in P = MC. It may be a single sentence rather than a calculation.
+
+A test for each line
+Read it as someone who has never seen the case. Can they compute the result using only the names in your inputs table and the lines above it? If any name is undefined or any step needs a guess, that line isn't finished.
+
+What is the purpose of the (q) in the labor hours function?
+
+If I add a formula for total labor hours, do I need to add that to the inputs section also?
+
+What (q) means. q is the number of beds of one crop. The function takes that number and returns the total hours those beds need, so LABOR_HRS(10) means the hours for 10 beds. It appears twice in the formula, and both uses matter:
+
+q × hours per bed × weeks is the straight-line part. Each bed adds its own hours.
+(1 + dim%)^q is the diminishing-returns part. The more beds you plant, the more every bed costs in hours.
+
+Without (q) the formula would describe one fixed amount of labor, not a schedule that changes with the number of beds.
+
+Your spec should also say what q is. It isn't in your inputs table, because it isn't a given from the case. State that it's a count of beds for one crop, whether it must be a whole number, and its range. The same q is used two ways in the model: the schedules sweep it from 1 up to the crop's bed cap, and the optimization picks it for each crop.
+
+Total labor hours does not go in the inputs section. Inputs are the given values you type in, each with a unit and a source in the case. Total labor hours is calculated from those inputs, so it belongs in the calculation logic as its own named line. Anything the model computes works the same way. If you want it reported at the end, name it in the outputs section as well.
+
+The bed counts the optimizer chooses fall into neither group. They aren't givens from the case, and the formulas don't derive them. They are what Solver changes, so the spec needs to name them somewhere a builder can find them, such as in the structure section where you describe the optimization sheet.
+
+Do I need to have a separate variable for each crop, or is q sufficient?
+
+Setting up variables for each crop.
+
+You need both, because q and the three bed counts do different jobs.
+
+q is a placeholder inside the function. It stands for "the number of beds of whichever crop you're asking about." In LABOR_HRS(q), it says how the calculation works, and it never holds a value of its own. The same function is evaluated three times, once for each crop's inputs (its hours per bed and its diminishing-returns rate).
+
+The three bed counts are real quantities in the model. Solver has to pick a number of tomato beds, a number of carrot beds and a number of mesclun beds, and those three numbers are what it changes. They need to exist as three separate cells, each with its own name, so that:
+
+the constraints can refer to them (each crop's bed cap, and the 64-bed total)
+the profit calculation can use them
+the outputs can report them
+
+If you tried to use a single q, the model couldn't hold three different values at once. You choose the three names. Follow the same crop-prefix pattern as your inputs, so a builder can see which crop each belongs to.
+
+When the spec uses the function, say which bed count goes into q for each crop. For example: the tomato labor-hours line evaluates the function at the tomato bed count, using the tomato inputs. Once that mapping is written down, q itself needs no separate declaration beyond the one-line description from before.
+
+Solver: the method, the objective, the changing cells, the constraints and the two starting points are all missing.
+
+What do these mean?
+
+Explaining Solver terms for the Stage 2 setup.
+
+Excel's Solver needs a few settings before it can find the best answer, and your spec has to say what each one is, since the builder can't see your screen. The Stage 2 page already gives the content for most of them. I'll explain each term and leave the writing to you.
+
+Objective. The one number Solver tries to make as large (or small) as possible. For your model, it's a single cell holding the result you want to maximize. The spec should name that cell and say whether it's a maximum or a minimum.
+Changing cells. The cells Solver is allowed to adjust to reach the objective. These are your three bed counts, the ones we discussed above. Everything else in the model is either an input or calculated from these.
+Constraints. The rules the answer must obey. Without them, Solver would plant unlimited beds. The page lists them: each crop's bed cap, the 64-bed total, and temporary workers ≤ 4. For each one, your spec should say what is being limited, the limit, and whether it's "at most," "at least," or "exactly." The beds being whole numbers is also a constraint.
+Method. The calculation approach Solver uses. The page says to use GRG Nonlinear, which suits a model whose formulas aren't straight lines. The spec should name the method and the integer setting, so the builder doesn't pick a different one.
+Starting points. The bed counts in the changing cells when Solver begins. GRG Nonlinear climbs from wherever it starts and can stop at the first peak it finds, even if a higher one exists. That's why the audit asks you to run it from two different starts and see whether the answers agree. The page gives the two starts to use (0/0/0 and 20/0/0). Your spec should record them, and the audit later records whether the results matched.
+
+One more thing: all of this is the setup for the optimization sheet. Write it as a short list under that sheet in your structure section, or as its own section. Either way, a builder should be able to set Solver up from the words alone.
+
+The conditions the finished artifact must satisfy — check figures as acceptance
+criteria, hand calculations,
+
+Can you explain these, please?
+
+That heading is your Validation rules section, and it asks one question: how will you know the finished workbook is right? You write the tests before the build, so you aren't judging the result after you've seen it. Each phrase is a different kind of test.
+
+Acceptance criteria
+A result the workbook must produce, written down in advance. If the model doesn't match it, the model fails and you fix the spec and regenerate. You don't patch the workbook by hand. Each criterion is a pass/fail statement, like "the optimal mix is X" or "no cell shows an error."
+
+Check figures
+These are the published answers on the Stage 2 page: the optimal mix, the season profit, and the points where price meets marginal cost for each crop. The page calls them a test suite rather than an answer key, because your grade depends on stating them as criteria and showing the model reproduces them. Each one needs a tolerance, the margin you'll accept (for example, "profit within $5 of the target"). Without one, a difference of a fraction of a cent would count as a failure.
+
+Hand calculations
+A number you work out yourself with a calculator, with no spreadsheet, and then compare to the model. The page's version is one bed of tomatoes, so q = 1: 1 × 2.5 × 36 × 1.10 = 99 hours. If the workbook shows something else at q = 1, you've caught the most common defect in this model, a dropped exponent. The hand calculation also needs a tolerance (the page suggests something like 0.01 hours).
+
+Structural rules
+These test how the workbook is built rather than what it outputs. The page names two: every calculated cell contains a formula, not a pasted number, and there are no error cells such as #REF! or #DIV/0!. A workbook can show the right answer today and still break when an input changes. Structural rules catch that.
+
+Your spec should also include these, from the page:
+
+the cross-check against the Farm Profit Lab
+the two Solver starting points
+all constraint-check cells showing green
+
+How to write each one
+Say what is checked, what value or condition it must meet, and the tolerance. The page suggests building each check cell as ABS(model − target) <= tolerance, then breaking it once on purpose (change an input, watch the check fail, change it back) to prove it works.
+
+The check figures and the q = 1 calculation come from the case page, so they're yours to copy in. The tolerance for each and the wording of the rules are yours to decide.
+
+Please update the prompt log. Do not remove any italic lines.
+
+Please also correct the formatting on the spec. Do not make any other changes to the spec.
+
+I'll check whether the repo files are available here.
+
+I can't update either file yet, because I can't see them from here. Neither the spec nor your prompt log is in this session. The only copies I made are the original skeleton zip, and your prompt log has since changed: you mentioned italic lines I haven't seen. If I rebuilt it from the zip, I could delete lines you added. I also can't find a repo folder on your laptop (no folders are connected, and Documents and Downloads don't show one), and I can't edit your GitHub repo directly.
+
+I need one of these from you:
+
+If you have a local copy of the repo: tell me the folder, and I'll ask for access to just that one.
+If you've only been editing on github.com: paste the current contents of prompt-log.md and capabilities/marginal-analysis/spec.md into your next message.
+
+Once I have them, here is what I'll do:
+
+Prompt log: add new entries at the end only, keeping every italic line and every past entry exactly as written. Per your AGENTS.md rule, I'll write one entry for this session covering the sessions since the first entry: the brief critique, the spec gap review, and the explanations. Each will say what you asked, what I produced, and what was wrong and how it was caught.
+Spec: fix formatting only. That means things like the broken input tables, template instruction text left in as stray lines, and heading or code-block problems, with no changes to your wording, names, values or content.
+
+In the entry, one thing to confirm is how to describe the check on the labor figures I gave you for your 14/20/30 mix. I computed them, so the entry should say you checked them against your own spreadsheet. If you haven't done that yet, I'll note it as unchecked rather than claim it.
+
 The per-bed numbers you'll need later, like the marginal-cost schedules, come from evaluating this same formula at each bed count (1, 2, 3, up to the crop's cap). That is why the structure section has a sheet for the schedules, and it still doesn't mean a formula per bed.
 
 _KAZ: updated_
