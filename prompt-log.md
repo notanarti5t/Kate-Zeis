@@ -503,3 +503,93 @@ In the entry, one thing to confirm is how to describe the check on the labor fig
 The per-bed numbers you'll need later, like the marginal-cost schedules, come from evaluating this same formula at each bed count (1, 2, 3, up to the crop's cap). That is why the structure section has a sheet for the schedules, and it still doesn't mean a formula per bed.
 
 _KAZ: updated_
+
+
+
+
+
+type spec capability marginal-analysis engagement perfect-competition date 2026-12-06 status built built_with Claude Code, from this file, then updated manually — model specification Purpose This model determines the most profitable mix of crops to plant. Its objective is to answer this ques
+
+PASTED
+
+Here is my current spec:
+
+Please answer the following questions:
+
+Here is my model specification. Do not rewrite it, and do not fill in
+anything that is missing.
+
+1. List every place a builder would have to guess, and say what they
+   would probably guess.
+2. Name each term I use without defining it.
+3. Ask me the questions whose answers are missing from this document.
+
+Then stop. I will make the changes.
+
+I haven't changed anything. The items run roughly from most to least damaging.
+
+1. Places a builder would have to guess
+Objective. Structure says "Maximize SEASON_REVENUE," while Purpose says most profitable. A builder following the Solver instructions literally would maximize revenue, which ignores every cost and plants as much as the caps allow. Most builders would probably follow the literal Solver line.
+_KAZ: updated_
+The 64-bed limit. BEDCAP is an input, but the constraint list has only t <= 20, c <= 20, m <= 30. Those caps sum to 70, so a builder would likely leave out the 64-bed total
+_KAZ: updated_
+MY_RATE. Evaluated left to right, 50000/MY_FIELD_HRS*2 gives about $138.89 per hour, four times the case's $34.72. A builder would compute it exactly as written, and the 50000 and the 2 aren't explained anywhere. WORKER_RATE has the same problem: where 25000 comes from isn't stated. Both are labeled "Case scenario, farm table," but neither constant appears in the case.
+_KAZ: updated_
+Fertilizer. The case applies the diminishing-returns exponent only to labor. Your fertilizer lines apply it too. A builder would implement what's written, and nothing says whether that's intended.
+_KAZ: updated_
+Capacity. "Work stops when worker hours and my hours reach their max" can be read two ways. A builder might treat it as an infeasible plan, or might cap the hours and cost them at the maximum. There is no line that computes worker capacity (WORKER_MAX × WORKER_FIELD_HRS).
+_KAZ: updated_
+Workers. WORKER_MAX <= 4 constrains a constant, not a calculated quantity. A builder has to invent how the number of workers is derived, whether it is a whole number, and whether workers cost hourly or per worker. They'd probably pay hourly and allow fractions, which conflicts with "workers are whole numbers."
+
+Blended rate. The convention says labor is allocated at a blended rate, but the calculation logic costs labor at the farm level with no per-crop allocation. Nothing uses a blended rate. The convention's wording is still hours divided by hours, which equals 1.
+Marginal cost. There is no formula, no labor rate, and no price to compare it to. The "marginal-cost schedules" sheet is described as showing how profit changes, which is a different thing. A builder would pick a definition and a rate.
+Hard-coded 720. The labor-cost branches use 720 instead of MY_FIELD_HRS, so changing the input wouldn't update them.
+_KAZ: updated_
+Names that differ.
+Season: SEASON (input) vs SEASONS (formulas).
+Own hours: MY_FIELD_HRS vs MY_FIELD_HOURS (conventions).
+Worker hours: WORKER_HRS (logic) vs WORKER_HOURS (outputs).
+Fertilizer: MES_FERT_TOTALS vs MES_FERT_TOTAL.
+TOTAL_FERT uses q, which is no longer defined, instead of t, c and m.
+Single-letter names. Excel doesn't accept c (or r) as a named range. A builder will have to rename it and may rename t and m to match.
+_KAZ: updated all names that differ_
+Plant at least one bed. This is a convention with no matching constraint, and "beds can be left empty" is ambiguous. A builder would probably allow 0/0/0.
+_KAZ: updated_
+Sheet contents. Nothing says what range of bed counts the cost structure and schedule sheets cover, what columns they have, or where the decision cells live. A builder would probably sweep 1 up to each crop's cap.
+"Does it make sense?" This check can't be coded. A builder would guess what to test.
+_KAZ: updated_
+Where the numbers come from. 90, 30 and 45 in the hours inputs aren't in the case, but the source column says they are.
+Units. *_DIMRETURNS is labeled "USD per bed," but it's a rate. A builder might format it as currency.
+KAZ: updated
+The tables. The carrot, mesclun and farm input rows each run together as one line, so a builder may not read them as separate inputs. This may only be how your paste came through.
+3. Terms used without definition
+"restraints" (the constraints)
+"marginal cost" and "price" in P = MC
+"blended rate," "P&L" and "allocation basis"
+"cost structure" and "schedule"
+"potential revenue"
+"the page" (an external page the builder may not have)
+"GRG Nonlinear" and "Solver" settings
+"worker" (a person, a full-time equivalent, or a block of hours)
+"work stops"
+"empty" beds
+"plant"
+"make sense"
+q, still used in TOTAL_FERT
+"diminishing returns" as a named input (DIMRETURNS)
+4. Questions whose answers aren't in the document
+Which number does Solver maximize, PROFIT or SEASON_REVENUE?
+Is the total of t + c + m limited by BEDCAP? Is it required to be at least 1?
+What are 50000, 25000 and the *2 in the two hourly rates, and how should MY_RATE be evaluated?
+Does the diminishing-returns exponent apply to fertilizer, or only to labor?
+When labor hours exceed what you and your workers can supply, is the plan infeasible or are the hours capped?
+How is the number of workers calculated? Must it be a whole number, and is a worker paid by the hour or per worker?
+Where is a blended rate used, and what is its formula?
+What is marginal cost exactly, which labor rate does it use, and what is the price compared against?
+What range does q cover on the schedule sheets, and what are the columns on each sheet?
+What are the real names of the three decision cells?
+Which spelling of each repeated name is the correct one?
+What are the check figures, tolerances, hand calculation and Farm Profit Lab comparison that go in Validation rules?
+Should the outputs include PROFIT, TOTAL_LABOR_COST and TOTAL_FERT? Is MY_FIELD_HRS an output, or should it be hours used?
+What does each check on the checks sheet test, and what shows pass or fail?
+What should happen if the two Solver starting points disagree?
