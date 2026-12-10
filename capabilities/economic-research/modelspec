@@ -1,0 +1,51 @@
+Can we use the model in the Econ Policy Lab?
+
+
+---
+type: spec
+capability: subsidy-analysis
+engagement: individual-research-paper
+date: 2026-12-09
+status: built            # draft | built | audited
+built_with: "Claude Code, from this file"
+---
+
+# <Capability> — model specification
+
+## Purpose
+The impact that a per-unit subsidy of $1,700 has on housing costs.
+
+## Inputs — the named contract
+| Name | Value | Unit | Source |
+|---|---|---|---|
+| `MARKET_RATE` | 2700 | USD | Zillow |
+| `AFFORDABLE_RATE`   | 1000  | USD | affordablehousingonline.com |
+
+
+## Structure
+Each sheet or region, and what it is for.
+
+## Calculation logic
+In named-range notation, never cell addresses:
+
+  LABOR_HRS(q) = q x HRS_PER_BED x WEEKS x (1 + DIM_PCT)^q
+
+"Column D times column E" is not a specification — it describes a spreadsheet
+that does not exist yet.
+
+## Conventions
+The rules that are not visible in the formulas: costing order, allocation basis,
+rounding, what happens at the boundaries. State all of them. A convention you
+leave out is a convention the builder invents.
+
+## Validation rules
+The conditions the finished artifact must satisfy — check figures as acceptance
+criteria, hand calculations, and structural rules ("every calculated cell
+contains a formula", "no error cells").
+
+## Outputs
+Each result the model reports, by name.
+
+## Audit findings
+Added AFTER the build. For each check: what you checked, what you found, what
+you did about it.
