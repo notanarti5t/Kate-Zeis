@@ -3,7 +3,7 @@ My model first did not run Solver, and returned the number of beds that were ori
 Looking at the provided solution and the price and marginal cost schedules, tomatoes are the most profitable crop. As seen in the marginal cost schedule, tomatoes stop being profitable after 10 beds. That is why an accurate model will present 10 tomato beds in the optimal solution. ![Tomato marginal cost against price](../figures/Tom-Price-MC.png)
 2. Which constraints bind, and what would relaxing one be worth?
 Binding constraints:
-Beds are whole numbers. Each crop moves from profitable to unprofitable (and sometimes back to profitable) in large increments. Adding half beds or quarter beds would allow us to use some of that gap. ![Turning point of marginal cost](figures/Whole-Numbers.png)
+Beds are whole numbers. Each crop moves from profitable to unprofitable (and sometimes back to profitable) in large increments. Adding half beds or quarter beds would allow us to use some of that gap. ![Turning point of marginal cost](../figures/Whole-Numbers.png)
 Mesclun and carrot bedcaps. The scenario states caps for each crop, but tomatoes are optimized below their cap. They stop being profitable about halfway to their cap. However, carrots and mesclun are still profitable at their cap. Both crops are starting to fall in profitability, but look like they could add several more beds each. If the farm could expand, they could bring in more money.
 Slack constraints are the maximum number of total beds and maximum number of workers.
 Slack constraints:
