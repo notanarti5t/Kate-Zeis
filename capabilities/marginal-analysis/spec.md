@@ -155,3 +155,5 @@ PROFIT
 
 ## Audit findings
 Attempt 1: The workbooks failed several tests, including some simple ones like number of beds being greater than the cap, and number of beds being whole numbers. I attempted to make adjustements in the spec md folder.
+
+Attempt 2: The model passed all checks except the profit variance tolerance. The model returned a negative profit. The model actually suggested only one bed each of each crop. I manually updated two of the starting crop numbers to 2, and ran Solver again. It again kept the starting crop numbers.
