@@ -62,9 +62,9 @@ Sheet: optimization - where Solver sits, and where the model finds its solution
   Constraints.
     Beds and workers are whole numbers
     WORKER_MAX <= 4
-    t <= 20
-    a <= 20
-    m <= 30
+    t <= TOM_BEDCAP
+    a <= CAR_BEDCAP
+    m <= MES_BEDCAP
     t + a + m <= 64
     TOTAL_BEDS > 0
   Method: GRG Nonlinear
@@ -74,9 +74,9 @@ Sheet: optimization - where Solver sits, and where the model finds its solution
 ## Calculation logic
 
 
-  t = number of beds of tomatoes. t >= 0, whole numbers only
-  a = number of beds of carrots. a >= 0, whole numbers only
-  m = number of beds of mesclun. m>= 0, whole numbers only
+  t = number of beds of tomatoes. t >= 0, integers only
+  a = number of beds of carrots. a >= 0, integers only
+  m = number of beds of mesclun. m>= 0, integers only
   TOTAL_BEDS = t + a + m
   TOM_LABOR_HRS(t) = t x TOM_HRS x SEASON x (1 + TOM_DIMRETURNS)^t
   CAR_LABOR_HRS(a) = a x CAR_HRS x SEASON x (1 + CAR_DIMRETURNS)^a
@@ -85,9 +85,9 @@ Sheet: optimization - where Solver sits, and where the model finds its solution
   If TOTAL_LABOR_HRS <= 720, then TOTAL_LABOR_COST = TOTAL_LABOR_HRS * MY_RATE
   If TOTAL_LABOR_HRS > 720, then
     WORKER_HRS = TOTAL_LABOR_HRS - 720
-    TOTAL_LABOR_COST = MY_FIELD_HRS * MY_RATE + WORKER_HRS * WORKER_RATE
+    TOTAL_LABOR_COST = MY_FIELD_HRS * MY_RATE + WORKER_HRS * WORKER_RATE  
   WORKER_CAPACITY = MY_FIELD_HRS + WORKER_MAX X WORKER_FIELD_HRS
-  If TOTAL_LABOR_HRS > WORKER_CAPACITY, write error
+  TOTAL_LABOR_HRS <= WORKER_CAPACITY
 
   TOM_LABOR_COST(t) = (TOTAL_LABOR_COST/TOTAL_BEDS) X t
   CAR_LABOR_COST(a) = (TOTAL_LABOR_COST/TOTAL_BEDS) X a
@@ -154,4 +154,4 @@ MES_MC
 PROFIT  
 
 ## Audit findings
-
+Attempt 1: The workbooks failed several tests, including some simple ones like number of beds being greater than the cap, and number of beds being whole numbers. I attempted to make adjustements in the spec md folder.
